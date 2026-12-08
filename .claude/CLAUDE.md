@@ -17,8 +17,17 @@
 - Reuse existing constants, maps, components, utils — don't duplicate.
 - No per-feature abstractions for simple patterns. Three similar lines > premature abstraction.
 
+## Toolchain
+
+- Node, pnpm and package tooling are managed by Vite+ (global `vp` CLI). Never use raw `npm`/`npx`/`pnpm`.
+- Global CLIs: `vp install -g <pkg>`, never `npm install -g`. One-off binaries: `vp dlx <pkg>`.
+
 ## Security
 
 - Never commit secrets, credentials, API keys, or .env files.
 - Validate at system boundaries (user input, external APIs). Trust internal code.
 - Follow OWASP top 10 awareness for web applications.
+
+## Cloudflare
+
+- When interacting with Cloudflare, use the cf CLI unless the project has a Wrangler configuration file.
